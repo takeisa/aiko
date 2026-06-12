@@ -17,6 +17,12 @@ class TestUI < Minitest::Test
     io
   end
 
+  def tty_output
+    io = StringIO.new
+    def io.tty? = true
+    io
+  end
+
   def test_confirm_yes
     ui = Aiko::UI.new(input: tty_input("y\n"), output: StringIO.new, error: StringIO.new)
     assert ui.confirm?("really?")
@@ -64,6 +70,22 @@ class TestUI < Minitest::Test
     line = @output.string.lines.first.chomp
     assert_operator line.length, :<=, 121
     assert line.end_with?("…")
+  end
+
+  def test_request_indicator_shown_and_cleared_on_tty
+    output = tty_output
+    ui = Aiko::UI.new(input: StringIO.new, output: output, error: StringIO.new)
+    ui.on_request_start
+    assert_includes output.string, "考え中…"
+    ui.on_request_end
+    assert_includes output.string, "\r\e[K"
+  end
+
+  def test_request_indicator_silent_on_non_tty
+    ui = build_ui
+    ui.on_request_start
+    ui.on_request_end
+    assert_empty @output.string
   end
 
   def test_error_goes_to_stderr

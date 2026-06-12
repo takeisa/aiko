@@ -115,6 +115,21 @@ class TestAgent < Minitest::Test
     ])
     agent.run("go")
     kinds = @callbacks.events.map(&:first)
-    assert_equal %i[tool_start tool_result assistant_text], kinds
+    assert_equal %i[request_start request_end tool_start tool_result
+                    request_start request_end assistant_text], kinds
+  end
+
+  def test_request_end_called_even_on_api_error
+    failing_llm = Class.new(Aiko::LLM::Client) do
+      def chat(messages:, tools: [])
+        raise Aiko::LLM::APIError, "boom"
+      end
+    end.new
+    callbacks = FakeCallbacks.new
+    conversation = Aiko::Conversation.new(system_prompt: "SYSTEM")
+    agent = Aiko::Agent.new(llm: failing_llm, registry: @registry, callbacks: callbacks,
+                            conversation: conversation, max_iterations: 3)
+    assert_raises(Aiko::LLM::APIError) { agent.run("go") }
+    assert_equal [[:request_start], [:request_end]], callbacks.events
   end
 end

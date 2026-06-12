@@ -12,6 +12,14 @@ class FakeCallbacks
     @events << [:assistant_text, text]
   end
 
+  def on_request_start
+    @events << [:request_start]
+  end
+
+  def on_request_end
+    @events << [:request_end]
+  end
+
   def on_tool_start(name, arguments)
     @events << [:tool_start, name, arguments]
   end

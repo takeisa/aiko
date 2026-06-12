@@ -16,6 +16,20 @@ module Aiko
       @output.puts(text)
     end
 
+    def on_request_start
+      return unless @output.tty?
+
+      @output.print(dim("考え中…"))
+      @output.flush
+    end
+
+    def on_request_end
+      return unless @output.tty?
+
+      @output.print("\r\e[K")
+      @output.flush
+    end
+
     def on_tool_start(name, arguments)
       args = arguments.map { |k, v| "#{k}: #{v.inspect}" }.join(", ")
       line = "⏺ #{bold(name)}(#{args})"

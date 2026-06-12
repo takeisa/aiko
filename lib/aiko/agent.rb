@@ -30,7 +30,12 @@ module Aiko
     private
 
     def request_completion
-      response = @llm.chat(messages: @conversation.messages, tools: @registry.schemas)
+      @callbacks.on_request_start
+      response = begin
+        @llm.chat(messages: @conversation.messages, tools: @registry.schemas)
+      ensure
+        @callbacks.on_request_end
+      end
       @conversation.add_assistant(response.raw_message)
       response
     end

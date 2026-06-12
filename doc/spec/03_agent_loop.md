@@ -111,6 +111,7 @@ AgentとUI層の結合を避けるため、Agentは以下のコールバック�
 | メソッド | 用途 |
 |---|---|
 | `on_assistant_text(text)` | LLMの途中経過・最終回答テキストの表示 |
+| `on_request_start` / `on_request_end` | LLM呼び出しの開始/終了通知（応答待ち表示用。エラー時も `on_request_end` は必ず呼ばれる） |
 | `on_tool_start(name, arguments)` | ツール実行開始の表示 |
 | `on_tool_result(name, result)` | ツール実行結果（要約）の表示 |
 | `confirm?(message) → true/false` | 破壊的操作の承認確認。ワンショットの `--yes` 指定時は常にtrueを返す実装を渡す |
