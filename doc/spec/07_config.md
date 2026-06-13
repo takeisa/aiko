@@ -14,7 +14,7 @@
 |---|---|---|---|---|
 | APIキー | `AIKO_API_KEY` | （ファイルには書かない） | なし（**必須**） | LLM APIの認証キー |
 | ベースURL | `AIKO_BASE_URL` | `base_url` | `https://api.deepseek.com` | OpenAI互換APIのエンドポイント |
-| モデル名 | `AIKO_MODEL` | `model` | `deepseek-chat` | 使用モデル |
+| モデル名 | `AIKO_MODEL` | `model` | `deepseek-v4-flash` | 使用モデル |
 | 最大ループ回数 | — | `max_iterations` | `20` | エージェントループ上限 |
 | 作業ディレクトリ | — | — | カレントディレクトリ | CLIオプションのみで指定 |
 
@@ -38,7 +38,7 @@
 ```json
 {
   "base_url": "https://openrouter.ai/api/v1",
-  "model": "deepseek/deepseek-chat-v3-0324",
+  "model": "deepseek/deepseek-v4-pro",
   "max_iterations": 30
 }
 ```

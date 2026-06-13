@@ -17,7 +17,7 @@ test/test_config.rb
 
 - `Config.load(cli_options = {}) → Config` クラスメソッドで生成する。
 - マージ順（後勝ち）: デフォルト値 → 設定ファイル → 環境変数 → `cli_options`。
-- 設定項目・環境変数名・デフォルト値は仕様 §2 の表の通り（`AIKO_API_KEY` / `AIKO_BASE_URL` / `AIKO_MODEL`、デフォルトは DeepSeek本家 / `deepseek-chat` / `max_iterations: 20`）。
+- 設定項目・環境変数名・デフォルト値は仕様 §2 の表の通り（`AIKO_API_KEY` / `AIKO_BASE_URL` / `AIKO_MODEL`、デフォルトは DeepSeek本家 / `deepseek-v4-flash` / `max_iterations: 20`）。
 - `workdir` は `cli_options[:workdir]` または `Dir.pwd`。**絶対パスに正規化**（`File.expand_path`）して保持する。
 - リーダー: `api_key` / `base_url` / `model` / `max_iterations` / `workdir`。
 - 検証（仕様 §5）はコンストラクタ内で行い、不備は `ConfigError` をraise:

@@ -6,7 +6,7 @@ module Aiko
   class Config
     DEFAULTS = {
       base_url: "https://api.deepseek.com",
-      model: "deepseek-chat",
+      model: "deepseek-v4-flash",
       max_iterations: 20
     }.freeze
 

@@ -15,7 +15,7 @@ class TestConfig < Minitest::Test
     config = load_config
     assert_equal "test-key", config.api_key
     assert_equal "https://api.deepseek.com", config.base_url
-    assert_equal "deepseek-chat", config.model
+    assert_equal "deepseek-v4-flash", config.model
     assert_equal 20, config.max_iterations
     assert_equal File.expand_path(Dir.pwd), config.workdir
   end

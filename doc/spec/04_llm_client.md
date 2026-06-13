@@ -54,7 +54,7 @@ end
 
 ```json
 {
-  "model": "deepseek-chat",
+  "model": "deepseek-v4-flash",
   "messages": [ ... ],
   "tools": [
     {
@@ -95,8 +95,8 @@ end
 
 | プロバイダ | base_url | model例 |
 |---|---|---|
-| DeepSeek（本家） | `https://api.deepseek.com` | `deepseek-chat` |
-| OpenRouter | `https://openrouter.ai/api/v1` | `deepseek/deepseek-chat-v3-0324` |
+| DeepSeek（本家） | `https://api.deepseek.com` | `deepseek-v4-flash` |
+| OpenRouter | `https://openrouter.ai/api/v1` | `deepseek/deepseek-v4-pro` |
 
 備考:
 - DeepSeek本家のパスは `https://api.deepseek.com/chat/completions`（`/v1` なしでも可、互換のため `/v1` 付きも受け付けられる）。base_url末尾の `/` 有無やパス結合は実装で吸収する。

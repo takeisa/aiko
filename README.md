@@ -1,58 +1,69 @@
 # aiko
 
-AI + coding. OpenAI互換LLM API（DeepSeek / OpenRouter等）で動くRuby製CLIコーディングエージェント。
-LLMにファイル操作・コマンド実行・検索のツールを与え、エージェントループで自律的にコーディングタスクを実行します。
+[日本語版 README](README.ja.md)
 
-## インストール
+AI + coding. A Ruby CLI coding agent that runs on OpenAI-compatible LLM APIs (DeepSeek, OpenRouter, etc.).
+It gives the LLM tools for file operations, command execution, and search, and carries out coding tasks autonomously through an agent loop.
+
+> The name comes from "AI + コーディング (coding)" — taking "コ" (ko), the first syllable of コーディング, gives AI + ko = aiko.
+
+## Installation
 
 ```sh
 bundle install
-rake install   # gemをビルドしてローカルインストール（aikoコマンドが使えるようになる）
+rake install   # build the gem and install it locally (makes the `aiko` command available)
 ```
 
-## 設定
+## Configuration
 
-APIキーは環境変数で設定します（設定ファイルには書けません）。
+The API key is set via an environment variable (it cannot be set in a config file).
 
 ```sh
-# DeepSeek本家（デフォルト）
+# DeepSeek (default; uses deepseek-v4-flash)
 export AIKO_API_KEY=sk-...
 
-# OpenRouterを使う場合
+# Using OpenRouter (e.g. the more capable deepseek-v4-pro)
 export AIKO_API_KEY=sk-or-...
 export AIKO_BASE_URL=https://openrouter.ai/api/v1
-export AIKO_MODEL=deepseek/deepseek-chat-v3-0324
+export AIKO_MODEL=deepseek/deepseek-v4-pro
 ```
 
-任意で `~/.aiko/config.json` に `base_url` / `model` / `max_iterations` を設定できます。
-優先順位は「コマンドラインオプション > 環境変数 > 設定ファイル > デフォルト」です。
+Optionally, you can set `base_url` / `model` / `max_iterations` in `~/.aiko/config.json`.
+The precedence is: command-line options > environment variables > config file > defaults.
 
-## 使い方
+## Usage
 
 ```sh
-# ワンショット: プロンプトを1回処理して終了
-aiko "fizzbuzz.rb を作成し、実行して動作確認してください"
+# One-shot: process a single prompt and exit
+aiko "Create fizzbuzz.rb, run it, and verify it works"
 
-# REPL: 対話モード（/help でコマンド一覧、/exit で終了）
+# REPL: interactive mode (/help for command list, /exit to quit)
 aiko
 
-# 主要オプション
-aiko -y "..."             # すべてのツール実行を自動承認
-aiko -w DIR "..."         # 作業ディレクトリを指定
-aiko -m MODEL "..."       # モデル名を上書き
-aiko --max-iterations 30  # エージェントループの上限回数
+# Main options
+aiko -y "..."             # auto-approve all tool executions
+aiko -w DIR "..."         # specify working directory
+aiko -m MODEL "..."       # override the model name
+aiko --max-iterations 30  # cap the number of agent loop iterations
 ```
 
-ファイル書き込み・編集・コマンド実行の前にはユーザー承認を求めます。
+aiko asks for your approval before writing/editing files or running commands.
 
-> **警告**: `-y` / `--yes` はLLMが提案したファイル書き込みやシェルコマンドを確認なしで実行します。
-> 内容を確認できない操作が無条件に実行されるため、利用は自己責任で、信頼できる作業ディレクトリでのみ使用してください。
+> **Warning**: `-y` / `--yes` runs file writes/edits and shell commands proposed by the LLM
+> without confirmation. Since operations you cannot review will run unconditionally,
+> use this at your own risk, and only in a directory you trust.
 
-## 開発
+## Development
 
 ```sh
-rake test                 # テスト実行（デフォルトタスク）
-rake run -- -y "..."      # インストールせずに動作確認
+rake test                 # run tests (default task)
+rake run -- -y "..."      # try it out without installing
 ```
 
-仕様は [doc/spec/](doc/spec/01_overview.md)、実装手順は [doc/implementation/](doc/implementation/00_README.md) を参照。
+See [doc/spec/](doc/spec/01_overview.md) for the specification and [doc/implementation/](doc/implementation/00_README.md) for the implementation notes.
+
+## Author
+
+Satoshi Takei — [GitHub @takeisa](https://github.com/takeisa) / [X @takeisa](https://x.com/takeisa)
+
+Developed using an AI coding agent. See [doc/](doc/spec/01_overview.md) for the design and implementation notes.
